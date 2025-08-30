@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <title>Quran Tap</title>
+  <style>
+    :root {
+      --color-soft-blue: #5368df;
+      --color-soft-red: #fa5757;
+      --color-black: black;
+      --color-gray-blue: #9194a1;
+      --color-dark-blue: #252b46;
+      --color-off-white: #f7f7f7;
+      --default-padding: 2rem;
+      --default-radius: 0.4rem;
+      --desktop-width: 900px;
+      --tablet-width: 600px;
+      --timing-animation: 0.2s;
+    }
+
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    a {
+      color: inherit;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    button {
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    ul,
+    ol {
+      list-style: none;
+    }
+
+    html {
+      font-size: 62.5%;
+    }
+
+    /* Container */
+    .container {
+      display: flex;
+      flex-direction: column;
+      max-width: var(--desktop-width);
+      margin: 0 auto;
+      padding: 0 var(--default-padding);
+      gap: calc(var(--default-padding) * 4);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: var(--default-padding);
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-transform: uppercase;
+      font-weight: 500;
+      font-size: 1.6rem;
+      color: var(--color-dark-blue);
+    }
+
+    .pic__logo {
+      width: 4rem;
+      height: auto;
+    }
+
+    /* Links */
+    .links {
+      display: flex;
+      align-items: center;
+      gap: var(--default-padding);
+    }
+
+    .link {
+      color: var(--color-dark-blue);
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: color var(--timing-animation) ease-in-out;
+    }
+
+    .link:hover {
+      color: var(--color-soft-red);
+    }
+
+    /* Section */
+    .section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4rem;
+    }
+
+    .section__img,
+    .section__content {
+      flex: 1;
+    }
+
+    .section__content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: calc(var(--default-padding) / 2);
+    }
+
+    .section__img {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .tap__img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .section__title {
+      font-size: 4.2rem;
+    }
+
+    .section__discription {
+      font-size: 1.4rem;
+      color: var(--color-gray-blue);
+    }
+
+    .saction__buttons {
+      display: flex;
+      gap: var(--default-padding);
+      margin-top: var(--default-padding);
+    }
+
+    .section__button {
+      background-color: var(--color-soft-blue);
+      border-radius: var(--default-radius);
+      color: var(--color-off-white);
+      font-size: 1.2rem;
+      font-weight: 400;
+      box-shadow: 0 0.4rem 0.8rem 0.2rem rgba(0, 0, 0, 0.1);
+      padding: 10px;
+    }
+
+    .section__button.scoundry {
+      background-color: var(--color-off-white);
+      color: var(--color-dark-blue);
+    }
+
+    .section.one-column {
+      flex-direction: column;
+      gap: calc(var(--default-padding) / 2);
+    }
+
+    /* Cards */
+    .cards {
+      display: flex;
+      gap: var(--default-padding);
+      width: 100%;
+      margin-top: calc(var(--default-padding) * 2);
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: var(--color-off-white);
+      box-shadow: 0 0.4rem 0.8rem 0.2rem rgba(0, 0, 0, 0.1);
+      width: 25rem;
+      height: 26rem;
+      padding: calc(var(--default-padding) * 2) var(--default-padding) var(--default-padding);
+      border-radius: 10px;
+    }
+
+    .card__image {
+      width: 6rem;
+      max-width: 100%;
+      margin-bottom: calc(var(--default-padding) / 2);
+    }
+
+    .card__title {
+      font-size: 1.8rem;
+    }
+
+    .card__button {
+      align-self: stretch;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .button__disabled {
+      background-color: var(--color-gray-blue);
+      cursor: not-allowed;
+      user-select: none;
+    }
+
+    /* FAQ */
+    .faq {
+      max-width: 50rem;
+      margin-top: calc(var(--default-padding) * 1.5);
+      border-top: 1px solid var(--color-gray-blue);
+      border-bottom: 1px solid var(--color-gray-blue);
+    }
+
+    .faq__row {
+      position: relative;
+      padding: var(--default-padding) 0;
+    }
+
+    .faq__row:not(:last-of-type) {
+      border-bottom: 1px solid var(--color-gray-blue);
+    }
+
+    .faq__arrow {
+      width: 1.2rem;
+      max-width: 100%;
+      transition: transform var(--timing-animation) ease-in-out;
+      position: absolute;
+      right: 0;
+      top: calc(var(--default-padding) + 0.6rem);
+    }
+
+    .faq__input {
+      display: none;
+    }
+
+    .faq__input:checked~.faq__answer {
+      max-height: 30rem;
+      padding-top: var(--default-padding);
+      opacity: 1;
+    }
+
+    .faq__input:checked~.faq__arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq__question {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--color-black);
+    }
+
+    .faq__answer {
+      font-weight: 400;
+      font-size: 1.4rem;
+      overflow: hidden;
+      max-height: 0.1rem;
+      transition: all var(--timing-animation);
+      opacity: 0;
+      color: var(--color-gray-blue);
+    }
+
+    /* Footer */
+    .footer {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--color-off-white);
+      padding: 15px;
+      font-size: 1.4rem;
+      background-color: var(--color-dark-blue);
+      width: 100%;
+    }
+
+    .footer__left {
+      margin-right: auto;
+    }
+
+    /* MEDIA*/
+    @media (max-width: 600px) {
+      .container {
+        gap: calc(var(--default-padding) * 2);
+      }
+
+      .header {
+        font-size: 1.4rem;
+      }
+
+      .links {
+        gap: calc(var(--default-padding) / 2);
+      }
+
+      .section {
+        flex-direction: column;
+        gap: var(--default-padding);
+      }
+
+      .tap__img {
+        order: -1;
+      }
+
+      .section__button:not(.card__button) {
+        flex: 1;
+        text-align: center;
+      }
+
+      .card {
+        width: 100%;
+      }
+
+      .footer {
+        flex-direction: row;
+      }
+
+      .footer__logo {
+        width: 14px;
+      }
+
+      .footer__copy {
+        font-size: 10px;
+      }
+
+      .footer__left {
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <img class="pic__logo" src="logo.png" alt="Quran Tap's Logo">
+        Quran Tap
+      </div>
+      <nav class="links">
+        <a href="#features" class="link">Features</a>
+        <a href="#download" class="link">Download</a>
+        <a href="#faq" class="link">FAQ</a>
+      </nav>
+    </header>
+
+    <section class="section" id="features">
+      <div class="section__content">
+        <h1 class="section__title">Get closer to the Holy Quran</h1>
+        <p class="section__discription">A Chrome extension that replaces your new tab with a random ayah from the Quran.
+          It keeps you inspired by a
+          verse from the Quran every time you open a new tab.</p>
+        <div class="saction__buttons">
+          <a class="section__button" target="_blank" href="https://bit.ly/qt-chrome">Get it on Chrome</a>
+          <a class="section__button scoundry" target="_blank" href="https://bit.ly/qt-edge">Get it on Edge</a>
+        </div>
+      </div>
+      <div class="section__img">
+        <img class="tap__img" src="screen-1.png" alt="Quran Tap's">
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__img">
+        <img class="tap__img" src="screen-2.png" alt="Quran Tap's First">
+      </div>
+      <div class="section__content">
+        <h2 class="section__title">+15 Translations</h2>
+        <p class="section__discription">Quran Tab supports more than 15 translations of the Quran. You can choose your
+          favorite translation from the
+          settings page. You can also choose to show the translation or not. It's all up to you.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__content">
+        <h2 class="section__title">Track What’s New</h2>
+        <p class="section__discription">Quran Tab keeps you updated with the latest features and updates. You can check
+          the changelog from the
+          settings page, What's New tab.</p>
+      </div>
+      <div class="section__img">
+        <img class="tap__img" src="screen-3.png" alt="Quran Tap's Second">
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__img">
+        <img class="tap__img" src="screen-3.png" alt="Quran Tap's Fourth">
+      </div>
+      <div class="section__content">
+        <h2 class="section__title">Fully English support</h2>
+        <p class="section__discription">Quran Tab is fully translated into English. You can choose your preferred
+          language from the settings page
+          between English and Arabic and it will be applied to the whole extension and be saved for you.</p>
+      </div>
+    </section>
+
+    <section class="section one-column" id="download">
+      <h2 class="section__title">Download the extension</h2>
+      <p class="section__description">
+        You can download the extension from the Chrome Web Store or the Microsoft Edge Add-ons Store. It's free and
+        always will be.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <img class="card__image" src="chrome.svg" alt="chrome browser's icon" />
+          <h2 class="card__title">Add to Chrome</h2>
+          <a class="section__button card__button" href="https://bit.ly/qt-chrome">Install Extension</a>
+        </div>
+        <div class="card">
+          <img class="card__image" src="microsoft-edge.svg" alt="microsoft edge's icon" />
+          <h2 class="card__title">Add to Edge</h2>
+          <a class="section__button card__button" href="https://bit.ly/qt-edge">Install Extension</a>
+        </div>
+        <div class="card">
+          <img class="card__image" src="firefox.svg" alt="firefox's icon" />
+          <h2 class="card__title">Add to Firefox</h2>
+          <a class="section__button card__button button__disabled">Coming soon</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section " id="faq">
+      <h2 class="section__title">Frequently Asked Questions</h2>
+      <p class="section__description">
+        Here are some of the most frequently asked questions about Quran Tab. If you have any other questions, please
+        feel free to contact us.
+      </p>
+      <ul class="faq">
+        <li class="faq__row">
+          <input type="radio" name="faqGroup" id="faq1" class="faq__input" />
+          <label for="faq1" class="faq__question">What's Quran Tab?</label>
+          <img class="faq__arrow" src="icon-arrow.svg" alt="arrow icon" />
+          <p class="faq__answer">
+            Quran Tab is a Chrome extension that replaces your new tab with a random ayah from the Quran. It keeps you
+            inspired by a verse from the Quran every time you open a new tab.
+          </p>
+        </li>
+        <li class="faq__row">
+          <input type="radio" name="faqGroup" id="faq2" class="faq__input" />
+          <label for="faq2" class="faq__question">How can I use it?</label>
+          <img class="faq__arrow" src="icon-arrow.svg" alt="arrow icon" />
+          <p class="faq__answer">
+            You can download the extension from the Chrome Web Store or the Microsoft Edge Add-ons Store and it will
+            be added to your browser and replace your new tab with a random ayah from the Quran.
+          </p>
+        </li>
+        <li class="faq__row">
+          <input type="radio" name="faqGroup" id="faq3" class="faq__input" />
+          <label for="faq3" class="faq__question">Is there a mobile app?</label>
+          <img class="faq__arrow" src="icon-arrow.svg" alt="arrow icon" />
+          <p class="faq__answer">No, Quran Tab is only available as a browser extension for now.</p>
+        </li>
+        <li class="faq__row">
+          <input type="radio" name="faqGroup" id="faq4" class="faq__input" />
+          <label for="faq4" class="faq__question">What about other chromium browsers?</label>
+          <img class="faq__arrow" src="icon-arrow.svg" alt="arrow icon" />
+          <p class="faq__answer">
+            It's available for all chromium browsers that supports replacing the new tab page like Brave, Vivaldi, and
+            more.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__left">
+        <div class="logo">
+          <img class="pic__logo footer__logo" src="logo.png" alt="Quran Tap's Logo">
+          Quran Tap
+        </div>
+      </div>
+      <div class="footer__right">
+        <p class="footer__copy">© 2025 Elsaeed Ahmed. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>
